@@ -1,0 +1,19 @@
+# Local database and runtime files
+comptia.db
+comptia.db-*
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets and Vercel local state
+.env*
+.vercel/
+
+# OS/editor
+.DS_Store

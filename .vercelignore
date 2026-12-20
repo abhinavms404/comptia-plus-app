@@ -1,0 +1,7 @@
+comptia.db*
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*

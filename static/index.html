@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompTIA Study — Security+ &amp; Pentest+ Exam Practice</title>
+<script>try{var t=localStorage.getItem('comptia-theme-v2')||(localStorage.getItem('comptia-theme')==='dark'?'classic':'light');if(t!=='light'){document.documentElement.dataset.theme='dark';if(t==='purple'||t==='sunset')document.documentElement.dataset.adTheme=t;}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/adopix.css">
+<link rel="stylesheet" href="/static/style.css?v=74">
+</head>
+<body>
+<div class="ad-bg" aria-hidden="true">
+  <canvas class="ad-fibers"></canvas>
+  <div class="ad-orb ad-orb--a"></div>
+  <div class="ad-orb ad-orb--b"></div>
+  <div class="ad-orb ad-orb--c"></div>
+</div>
+<div class="ad-noise" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><img class="brand-logo" src="/static/comptia-logo.png" alt="CompTIA logo" width="114" height="25"><div><strong>Study</strong><small>Security+ • Pentest+ Exam Simulator</small></div></div>
+  <nav class="topnav">
+    <span id="whoami" class="whoami"></span>
+    <span class="menu-wrap">
+      <button id="btn-menu" class="btn ghost" type="button" aria-haspopup="menu" aria-expanded="false" title="Mode &amp; themes">⋯</button>
+      <div id="theme-menu" class="theme-menu" role="menu" hidden>
+        <div class="theme-menu-row"><span class="theme-sep-label">Mode</span><button id="btn-mode" class="btn ghost" type="button" title="Toggle light / dark mode">🌙 Dark</button></div>
+        <div class="theme-menu-row"><span class="theme-sep-label">Themes</span>
+          <div class="ad-themes theme-dots" role="group" aria-label="Adopix themes"><span class="seg-glider theme-glider" aria-hidden="true"></span>
+            <button class="ad-theme-dot" type="button" data-our-theme="classic" aria-label="Adopix Classic theme" title="Classic" aria-pressed="false" style="--dot-a:#3be8ff;--dot-b:#8b5cff;--dot-c:#ff4fd8"></button>
+            <button class="theme-pill" type="button" data-our-theme="purple" aria-label="Royal Purple theme" title="Royal Purple" aria-pressed="false">RP</button>
+            <button class="theme-pill" type="button" data-our-theme="sunset" aria-label="Sunset Glass theme" title="Sunset Glass" aria-pressed="false">SG</button>
+          </div>
+        </div>
+      </div>
+    </span>
+    <span class="nav-seg" id="nav-seg"><span class="seg-glider" aria-hidden="true"></span><button id="btn-nav-home" class="btn ghost" hidden>Home</button><button id="btn-nav-dash" class="btn ghost" hidden>Dashboard</button><button id="btn-nav-admin" class="btn ghost" hidden>Admin</button></span>
+    <button id="btn-logout" class="btn ghost" hidden>Logout</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HOME ============ -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <h1>Crack <img class="h1-logo" src="/static/comptia-logo.png" alt="CompTIA" width="240" height="52"></h1>
+      <p class="lead">Real exam-style practice — 4 options per question, timed exams, marks out of <strong>1000</strong>, full wrong-answer review with explanations, and a personal dashboard. No registration: just a username.</p>
+    </div>
+
+    <div class="card" id="login-card">
+      <h2>👋 Enter your username</h2>
+      <p class="muted">Scores stay visible for <strong>24 hours only</strong>, then are auto-removed (your username entry remains).</p>
+      <form id="login-form" class="login-form">
+        <input id="username" maxlength="30" placeholder="e.g. alex07" autocomplete="username" required>
+        <input id="password" type="password" placeholder="Admin password (matrix only)" autocomplete="current-password" hidden>
+        <button class="btn primary" type="submit">Continue →</button>
+      </form>
+      <p id="login-err" class="error" role="alert"></p>
+    </div>
+
+    <div id="setup-area" hidden>
+      <h2 class="section-title">1 · Choose your exam</h2>
+      <div class="exam-grid">
+        <button class="exam-card selected" data-exam="security">
+          <span class="exam-rail" aria-hidden="true"></span>
+          <img class="exam-cert-logo" src="/static/security-logo.png" alt="CompTIA Security+ logo" width="601" height="601">
+          <span class="exam-body">
+            <span class="exam-kicker"><span class="exam-code">SY0-701</span><span class="exam-pill">Defensive</span></span>
+            <strong>CompTIA Security+</strong>
+            <small>Core security concepts, threats, architecture, operations &amp; program management</small>
+          </span>
+          <span class="exam-select"><span class="exam-check" aria-hidden="true">✓</span><span class="exam-cta-label">Selected</span></span>
+        </button>
+        <button class="exam-card" data-exam="pentest">
+          <span class="exam-rail" aria-hidden="true"></span>
+          <img class="exam-cert-logo" src="/static/pentest-logo.png" alt="CompTIA PenTest+ logo" width="601" height="601">
+          <span class="exam-body">
+            <span class="exam-kicker"><span class="exam-code">PT0-003</span><span class="exam-pill">Offensive</span></span>
+            <strong>CompTIA PenTest+</strong>
+            <small>Planning, recon, attacks &amp; exploits, tools and reporting</small>
+          </span>
+          <span class="exam-select"><span class="exam-check" aria-hidden="true">✓</span><span class="exam-cta-label">Select exam</span></span>
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>2 · Configure your exam</h2>
+        <div class="setup-grid">
+          <div class="control">
+            <label for="numq">Number of questions <span class="muted">(max 100)</span></label>
+            <div class="range-row">
+              <input type="range" id="numq" min="1" max="100" value="30">
+              <input type="number" id="numq-num" min="1" max="100" value="30">
+            </div>
+            <div class="ticks"><span>1</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+          </div>
+          <div class="control">
+            <label for="time">Time limit <span class="muted">(1 hr – 5 hrs)</span></label>
+            <div class="range-row">
+              <input type="range" id="time" min="60" max="300" step="30" value="120">
+              <output id="time-label">2h 0m</output>
+            </div>
+            <div class="ticks"><span>1h</span><span>2h</span><span>3h</span><span>4h</span><span>5h</span></div>
+          </div>
+        </div>
+        <p class="muted">Selected: <strong id="setup-summary">30 questions · 2h 0m · 1000 marks</strong></p>
+        <p id="setup-err" class="error"></p>
+        <div class="actions">
+          <button id="btn-start" class="btn primary big">Start exam</button>
+          <button id="btn-quick" class="btn accent big">Quick Start — 90 questions</button>
+          <button id="btn-goto-dash" class="btn outline big">📊 My dashboard</button>
+        </div>
+        <p class="muted small">Quick Start: 90 questions · 90 minutes · 1000 marks · Pass mark 750/1000 (indicative scaled score).</p>
+      </div>
+
+      <div class="card">
+        <h2>📄 Previous practice papers</h2>
+        <p class="muted">Fixed papers — the same questions every attempt, like a previous-year paper. CompTIA does not publish real previous exam papers; these are built from the practice bank so you can retry a paper and track improvement on identical questions.</p>
+        <p class="muted">Papers for: <strong id="paper-exam-name">Security+</strong> · 30 questions · 60 minutes · 1000 marks</p>
+        <div class="actions">
+          <button type="button" class="btn outline big paper-btn" data-paper="1">📄 Paper 1</button>
+          <button type="button" class="btn outline big paper-btn" data-paper="2">📄 Paper 2</button>
+          <button type="button" class="btn outline big paper-btn" data-paper="3">📄 Paper 3</button>
+        </div>
+      </div>
+
+      <div class="card skill-boost">
+        <h2>🚀 Model Skill Boost Session</h2>
+        <p class="muted">A mixed session of 50 questions — 25 Security+ + 25 Pentest+ — picked fresh from the practice bank every time. Best for daily revision and spotting weak topics across both exams.</p>
+        <div class="actions">
+          <button type="button" id="btn-skillboost" class="btn accent big">Start Skill Boost — 50 questions</button>
+        </div>
+        <div id="boost-papers-security">
+          <p style="margin-top:1.2rem"><strong>Security+ Papers</strong></p>
+          <div class="actions" style="margin-top:.4rem">
+            <button type="button" class="btn outline boost-paper-btn" data-exam="security" data-paper="1">Security+ Paper 1</button>
+            <button type="button" class="btn outline boost-paper-btn" data-exam="security" data-paper="2">Security+ Paper 2</button>
+            <button type="button" class="btn outline boost-paper-btn" data-exam="security" data-paper="3">Security+ Paper 3</button>
+          </div>
+        </div>
+        <div id="boost-papers-pentest" hidden>
+          <p style="margin-top:1.2rem"><strong>Pentest+ Papers</strong></p>
+          <div class="actions" style="margin-top:.4rem">
+            <button type="button" class="btn outline boost-paper-btn" data-exam="pentest" data-paper="1">Pentest+ Paper 1</button>
+            <button type="button" class="btn outline boost-paper-btn" data-exam="pentest" data-paper="2">Pentest+ Paper 2</button>
+            <button type="button" class="btn outline boost-paper-btn" data-exam="pentest" data-paper="3">Pentest+ Paper 3</button>
+          </div>
+        </div>
+        <p class="muted small">This is only a model skill boost session.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXAM ============ -->
+  <section id="view-exam" class="view" hidden>
+    <div class="exam-head card">
+      <div><strong id="exam-title">Exam</strong><small id="exam-sub" class="muted"></small></div>
+      <div class="exam-head-right">
+        <div class="timer" id="timer">--:--</div>
+        <div class="progress-wrap"><div id="progress-bar"></div></div>
+        <div id="progress-text" class="muted small"></div>
+      </div>
+    </div>
+    <div class="exam-layout">
+      <div class="card question-card">
+        <div class="q-meta"><span id="q-domain" class="chip"></span><span id="q-number" class="muted"></span></div>
+        <h3 id="q-text"></h3>
+        <div id="q-options" class="options"></div>
+        <p id="exam-err" class="error"></p>
+        <div class="q-nav">
+          <button id="btn-prev" class="btn outline">← Previous</button>
+          <button id="btn-next" class="btn primary">Next →</button>
+          <button id="btn-flag" class="btn small ghost">🚩 Flag</button>
+        </div>
+      </div>
+      <aside class="card palette-card">
+        <h3>Question palette</h3>
+        <p class="muted small"><span class="dot answered"></span> Answered &nbsp;<span class="dot"></span> Unanswered &nbsp;<span class="flagdot">🚩</span> Flagged</p>
+        <div id="palette" class="palette"></div>
+        <p id="palette-count" class="muted"></p>
+        <button id="btn-submit-2" class="btn danger wide">Submit exam</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="view-result" class="view" hidden>
+    <div class="card result-head">
+      <div class="score-ring" id="score-ring"><div><strong id="res-score">0</strong><small>/ 1000</small></div></div>
+      <div class="result-meta">
+        <h2 id="res-title">Result</h2>
+        <p id="res-pass" class="pass-badge"></p>
+        <p id="res-fraction" class="res-fraction"></p>
+        <div class="result-stats" id="res-stats"></div>
+        <div class="actions">
+          <button id="btn-res-dash" class="btn primary">📊 View dashboard</button>
+          <button id="btn-res-home" class="btn outline">New exam</button>
+        </div>
+      </div>
+    </div>
+    <h2 class="section-title">❌ Your wrong &amp; skipped answers — learn from these</h2>
+    <div id="wrong-list"></div>
+    <h2 class="section-title">✅ All questions review</h2>
+    <div id="all-list"></div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section id="view-dashboard" class="view" hidden>
+    <div class="dash-head">
+      <div><h1>📊 Dashboard</h1><p class="muted" id="dash-note"></p></div>
+      <div class="actions">
+        <button id="btn-dash-home" class="btn primary">+ New exam</button>
+        <button id="btn-clear-mine" class="btn danger-outline">Clear my scores</button>
+      </div>
+    </div>
+    <div id="dash-stats" class="dash-cards"></div>
+    <div class="card">
+      <h3>Score trend (out of 1000)</h3>
+      <div id="dash-chart" class="dash-chart-wrap"></div>
+      <p class="muted small" id="dash-improve"></p>
+    </div>
+    <div class="card">
+      <h3>Domain mastery (last 24h attempts)</h3>
+      <div id="dash-domains"></div>
+    </div>
+    <div class="card">
+      <h3>Recent attempts</h3>
+      <div class="table-wrap"><table id="dash-table"><thead><tr><th>Exam</th><th>Score /1000</th><th>Correct</th><th>Result</th><th>When</th><th>Time used</th></tr></thead><tbody></tbody></table></div>
+      <p id="dash-empty" class="muted" hidden>No attempts yet in the last 24 hours. Start your first exam from Home.</p>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="view-admin" class="view" hidden>
+    <div class="dash-head"><div><h1>🛠️ Admin — matrix</h1><p class="muted">All users &amp; scores (24h retention). Use storage controls if the database grows too large.</p></div></div>
+    <div id="admin-stats" class="dash-cards"></div>
+    <div class="card">
+      <h3>Storage controls</h3>
+      <p class="muted" id="admin-storage-note"></p>
+      <div class="actions wrap">
+        <button class="btn outline" data-clear="expired">🧹 Clear expired only</button>
+        <button class="btn danger-outline" data-clear="all_scores">🗑️ Clear ALL scores</button>
+        <button class="btn danger" data-clear="all_data">💥 Clear ALL data (scores + usernames)</button>
+        <a class="btn outline" href="/api/admin/export.csv">⬇️ Export scores CSV</a>
+      </div>
+      <p id="admin-msg" class="ok"></p><p id="admin-err" class="error"></p>
+    </div>
+    <div class="card">
+      <h3>Users</h3>
+      <div class="table-wrap"><table id="admin-users"><thead><tr><th>Username</th><th>Attempts</th><th>Best</th><th>Average</th><th>Last attempt</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card">
+      <h3>Recent scores (all users)</h3>
+      <div class="table-wrap"><table id="admin-recent"><thead><tr><th>User</th><th>Exam</th><th>Score /1000</th><th>Correct</th><th>Result</th><th>When</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal-backdrop" hidden>
+  <div class="modal card">
+    <div class="modal-icon" id="modal-icon" aria-hidden="true"><img id="modal-icon-img" src="/static/icons/ic-logout.svg" alt=""><span id="modal-icon-text" hidden>⚠️</span></div>
+    <h3 id="modal-title">Confirm</h3>
+    <p id="modal-text" class="muted"></p>
+    <div class="actions">
+      <button id="modal-cancel" class="btn outline">Cancel</button>
+      <button id="modal-ok" class="btn danger">Yes</button>
+    </div>
+  </div>
+</div>
+
+<div id="fs-gate" class="modal-backdrop" hidden>
+  <div class="modal card">
+    <div class="modal-icon" aria-hidden="true">⛶</div>
+    <h3>Fullscreen required</h3>
+    <p class="muted">The exam must stay in fullscreen. Click below to continue your exam.</p>
+    <p id="fs-gate-err" class="error"></p>
+    <div class="actions">
+      <button id="btn-fs-resume" class="btn primary">Return to fullscreen</button>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+<footer class="footer">Independent study tool — not affiliated with CompTIA, Inc. Pass mark 750/1000 is indicative (real exams use scaled scores). Scores auto-removed after 24 hours.</footer>
+<script src="/static/adopix.js" defer></script>
+<script src="/static/app.js?v=36"></script>
+</body>
+</html>
